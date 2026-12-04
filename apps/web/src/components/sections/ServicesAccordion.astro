@@ -84,6 +84,17 @@ import { serviceCategories, serviceCopy } from "@/data/services";
                     ))}
                   </ul>
                 ) : null}
+                {category.links && category.links.length > 0 ? (
+                  <ul class="accordion-item__links">
+                    {category.links.map((link) => (
+                      <li>
+                        <a class="landing-link accordion-item__link" href={link.href}>
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </div>
           </div>
@@ -377,6 +388,30 @@ import { serviceCategories, serviceCopy } from "@/data/services";
   @media (min-width: 1024px) {
     .accordion-item__service-benefit {
       font-size: 16px;
+    }
+  }
+
+  .accordion-item__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .accordion-item__link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.13px;
+    color: var(--neutro-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (min-width: 1024px) {
+    .accordion-item__link {
+      font-size: 13px;
     }
   }
 

@@ -1,0 +1,185 @@
+---
+import EjeIaPageShell from "@/components/sections/EjeIaPageShell.astro";
+import {
+  buildEjeIaJsonLd,
+  consultorIaFaqs,
+  ejeIaMeta,
+  ejeIaWorkCases,
+} from "@/data/eje-ia";
+
+const meta = ejeIaMeta.consultorIa;
+const jsonLd = buildEjeIaJsonLd({
+  canonical: meta.canonical,
+  title: meta.title,
+  description: meta.description,
+  heading: meta.heading,
+  breadcrumbName: "Consultor de IA",
+  faqs: consultorIaFaqs,
+  includeArticle: false,
+  about: "Consultoría de IA para pymes en Argentina",
+});
+---
+
+<EjeIaPageShell
+  title={meta.title}
+  description={meta.description}
+  heading={meta.heading}
+  lead="Somos una agencia de IA chica, de Rosario, para dueños de negocio que no son técnicos. Vemos qué tareas te comen el tiempo, resolvemos la primera y nos quedamos para que siga andando."
+  breadcrumbName="Consultor de IA"
+  jsonLd={jsonLd}
+  faqs={consultorIaFaqs}
+  ctaTitle="Hablemos de tu negocio, sin compromiso"
+  ctaText="Reservá 30 minutos gratis. Te decimos con sinceridad si la IA te sirve hoy y por dónde empezar."
+  origen={meta.origen}
+>
+  <p class="eje-page__quick">
+    Un consultor de IA para pymes te ayuda a decidir qué tareas de tu negocio
+    conviene resolver con inteligencia artificial y en qué orden. En Neutro
+    hacemos eso y además construimos la solución y la mantenemos, así que no te
+    quedás con un informe: te quedás con algo funcionando.
+  </p>
+
+  <section class="eje-page__section" aria-labelledby="que-hace">
+    <h2 id="que-hace" class="eje-page__h2">
+      Qué hace un consultor de IA para una pyme
+    </h2>
+    <p class="eje-page__p">Tres cosas, en este orden:</p>
+    <ol class="eje-page__steps">
+      <li>
+        <strong>Entender cómo trabajás.</strong> Sin cuestionarios eternos: una
+        charla sobre tu día, tus herramientas y lo que hoy hacés a mano.
+      </li>
+      <li>
+        <strong>Elegir qué conviene primero.</strong> No todo vale la pena.
+        Priorizamos por tiempo que te devuelve, riesgo y esfuerzo.
+      </li>
+      <li>
+        <strong>Dejarlo andando.</strong> Una consultoría que termina en un
+        documento no cambia tu semana. Nosotros llegamos hasta que funciona.
+      </li>
+    </ol>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="mas-que-asesor">
+    <h2 id="mas-que-asesor" class="eje-page__h2">
+      Por qué una pyme necesita algo más que un asesor
+    </h2>
+    <p class="eje-page__p">
+      Cualquiera te puede decir qué herramienta usar. Lo difícil viene después:
+      conectar esa herramienta con las otras que ya tenés, definir quién puede
+      ver y tocar qué, cuidar los datos de tus clientes y arreglarla cuando algo
+      cambia. Una pyme normalmente no tiene a nadie para eso. Por eso en Neutro
+      la consultoría y la construcción van juntas: quien te recomienda es quien
+      lo hace andar y lo sostiene.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="como-trabajar">
+    <h2 id="como-trabajar" class="eje-page__h2">
+      Cómo es trabajar con nosotros
+    </h2>
+    <ol class="eje-page__steps">
+      <li>
+        <strong>Sesión gratis de 30 minutos.</strong> Nos contás cómo trabajás.
+        Te decimos con honestidad si hay algo para resolver con IA y qué
+        conviene primero. Si no tiene sentido, te lo decimos.
+      </li>
+      <li>
+        <strong>Propuesta por escrito.</strong> Alcance, qué incluye y qué no, y
+        cuánto cuesta, antes de empezar.
+      </li>
+      <li>
+        <strong>Consultoría paga o desarrollo a medida.</strong> Según lo que
+        necesites: ordenar y definir el plan con nosotros, o que lo construyamos
+        de punta a punta.
+      </li>
+      <li>
+        <strong>Puesta en marcha y mantenimiento.</strong> Lo dejamos
+        funcionando con tu equipo y seguimos cuidándolo.
+      </li>
+    </ol>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="tareas">
+    <h2 id="tareas" class="eje-page__h2">
+      En qué tareas solemos poner a trabajar la IA
+    </h2>
+    <p class="eje-page__p">
+      Tareas chicas y repetidas, de las que no figuran en ningún manual:
+    </p>
+    <ul class="eje-page__list">
+      <li>
+        Cargar y pasar datos entre herramientas sin tipearlos dos veces.
+      </li>
+      <li>
+        Preparar versiones iniciales de respuestas, presupuestos o resúmenes para
+        que revises.
+      </li>
+      <li>Avisos automáticos de turnos, pedidos y pagos pendientes.</li>
+      <li>
+        Un tablero simple con los números que hoy tenés repartidos en planillas.
+      </li>
+    </ul>
+    <p class="eje-page__p">
+      (Son ejemplos de tipos de tarea, no resultados de clientes.)
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="lo-que-construimos">
+    <h2 id="lo-que-construimos" class="eje-page__h2">Lo que ya construimos</h2>
+    <p class="eje-page__p">
+      Trabajamos con negocios de distintos rubros. Algunos proyectos:
+    </p>
+    <ul class="eje-page__list">
+      {ejeIaWorkCases.map((project) => (
+        <li>
+          <a class="landing-link" href={project.href}>{project.title}</a>:{" "}
+          {project.description}
+        </li>
+      ))}
+    </ul>
+    <p class="eje-page__p">
+      Ver{" "}
+      <a class="landing-link" href="/trabajo">todos los trabajos</a>. Las
+      descripciones son las que ya figuran en el sitio.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="consultor-agencia-curso">
+    <h2 id="consultor-agencia-curso" class="eje-page__h2">
+      Consultor, agencia o curso: cuál te conviene
+    </h2>
+    <div class="eje-page__table-wrap">
+      <table class="eje-page__table">
+        <thead>
+          <tr>
+            <th scope="col">Si querés…</th>
+            <th scope="col">Te sirve…</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Aprender a usar IA vos mismo</td>
+            <td>Un curso</td>
+          </tr>
+          <tr>
+            <td>Que alguien te diga qué hacer y lo hagas vos</td>
+            <td>Un consultor que asesora</td>
+          </tr>
+          <tr>
+            <td>Que te digan qué hacer, lo construyan y lo mantengan</td>
+            <td>Neutro</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="eje-page__p">
+      Los cursos están bien para aprender. Lo que no resuelven es la parte
+      técnica de dejar algo funcionando en tu negocio todos los días. Si
+      todavía estás evaluando si conviene empezar, leé{" "}
+      <a class="landing-link" href="/ia-para-pymes">IA para pymes</a>
+      {" "}o la guía para{" "}
+      <a class="landing-link" href="/crear-app-con-ia">crear una app con IA</a>.
+    </p>
+  </section>
+</EjeIaPageShell>

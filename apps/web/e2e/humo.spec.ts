@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const routes = [
   {
     path: "/",
-    title: "Neutro Solutions | Webs, sistemas y automatización con IA",
+    title: "Neutro Solutions: IA que trabaja para tu negocio",
   },
   {
     path: "/nosotros",
