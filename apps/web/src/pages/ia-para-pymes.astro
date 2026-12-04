@@ -1,0 +1,203 @@
+---
+import EjeIaPageShell from "@/components/sections/EjeIaPageShell.astro";
+import {
+  buildEjeIaJsonLd,
+  ejeIaMeta,
+  ejeIaWorkCases,
+  iaParaPymesFaqs,
+} from "@/data/eje-ia";
+
+const meta = ejeIaMeta.iaParaPymes;
+const jsonLd = buildEjeIaJsonLd({
+  canonical: meta.canonical,
+  title: meta.title,
+  description: meta.description,
+  heading: meta.heading,
+  breadcrumbName: "IA para pymes",
+  faqs: iaParaPymesFaqs,
+  includeArticle: true,
+  about: "IA para pymes, negocios y emprendedores",
+});
+---
+
+<EjeIaPageShell
+  title={meta.title}
+  description={meta.description}
+  heading={meta.heading}
+  lead="Una guía para dueños de negocio. Qué tareas del día a día conviene que haga una IA, cuáles no, y cómo pasar de probarla a que trabaje todos los días sin que vos la cuides."
+  breadcrumbName="IA para pymes"
+  jsonLd={jsonLd}
+  faqs={iaParaPymesFaqs}
+  ctaTitle="Contanos qué tarea te come el tiempo"
+  ctaText="En 30 minutos, gratis y sin compromiso, vemos qué conviene resolver primero y si tiene sentido que lo hagamos nosotros."
+  origen={meta.origen}
+  ctaSubtext="Estamos en Rosario y trabajamos con negocios de todo el país."
+>
+  <p class="eje-page__quick">
+    La IA sirve en una pyme cuando se le da una tarea chica, repetida y bien
+    definida: contestar consultas, ordenar datos, armar un presupuesto o un
+    resumen. No hace falta cambiar todo el negocio. Lo que suele fallar no es
+    la herramienta: es que nadie la conecta con tu forma de trabajar ni la
+    mantiene cuando algo cambia.
+  </p>
+
+  <section class="eje-page__section" aria-labelledby="para-que-sirve">
+    <h2 id="para-que-sirve" class="eje-page__h2">
+      ¿Para qué sirve la IA en una pyme, en concreto?
+    </h2>
+    <p class="eje-page__p">
+      Para sacarte de encima las tareas chicas que hoy hacés a mano y que nadie
+      anotó en ningún lado. No son proyectos grandes: son los quince minutos que
+      se te van varias veces por día.
+    </p>
+    <p class="eje-page__p">Ejemplos ilustrativos (no son clientes nuestros):</p>
+    <ul class="eje-page__list">
+      <li>
+        Pasar los datos de un pedido o un presupuesto a una planilla o a un
+        sistema sin tipearlos de nuevo.
+      </li>
+      <li>
+        Armar una primera versión de respuesta a una consulta frecuente para que
+        lo revises y lo mandes.
+      </li>
+      <li>
+        Resumir lo que pasó en la semana: ventas, pendientes, quién debe qué.
+      </li>
+      <li>
+        Avisar a un cliente que tiene un turno, un pago pendiente o un pedido
+        listo.
+      </li>
+    </ul>
+    <p class="eje-page__p">
+      Si una tarea se repite, tiene pasos claros y hoy depende de que vos te
+      acuerdes, es candidata.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="por-donde-empiezo">
+    <h2 id="por-donde-empiezo" class="eje-page__h2">
+      ¿Por dónde empiezo si nunca usé IA en mi negocio?
+    </h2>
+    <p class="eje-page__p">
+      Empezá por una sola tarea. Anotá durante una semana qué cosas repetís
+      todos los días y elegí la que más te molesta, no la más ambiciosa. Probala
+      vos con una herramienta común (un asistente de IA de los que ya existen) y
+      fijate si el resultado te sirve sin retocarlo mucho. Si te sirve, ya
+      tenés tu primer caso. Si no, la tarea estaba mal definida: ajustala antes
+      de sumar otra.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="que-conviene">
+    <h2 id="que-conviene" class="eje-page__h2">
+      ¿Qué tareas conviene que haga la IA y cuáles no?
+    </h2>
+    <div class="eje-page__table-wrap">
+      <table class="eje-page__table">
+        <thead>
+          <tr>
+            <th scope="col">Conviene delegarla</th>
+            <th scope="col">Conviene que la sigas haciendo vos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tareas repetidas con pasos claros</td>
+            <td>
+              Decisiones que dependen de tu criterio o de conocer al cliente
+            </td>
+          </tr>
+          <tr>
+            <td>Ordenar, copiar, resumir y clasificar información</td>
+            <td>Negociar precios y condiciones</td>
+          </tr>
+          <tr>
+            <td>Primeras versiones que vos revisás</td>
+            <td>Mandar algo sensible sin revisarlo</td>
+          </tr>
+          <tr>
+            <td>Avisos y recordatorios</td>
+            <td>
+              Cualquier cosa que, si falla, te hace perder un cliente sin que te
+              enteres
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="eje-page__p">
+      Regla simple: la IA propone, vos aprobás lo que importa.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="pymes-emprendedores">
+    <h2 id="pymes-emprendedores" class="eje-page__h2">
+      ¿Esto es para pymes o también para emprendedores que recién arrancan?
+    </h2>
+    <p class="eje-page__p">
+      Para los dos, pero se usa distinto. Si sos emprendedor y trabajás solo, la
+      IA te da horas: te ayuda a redactar, a ordenar ideas y a no empezar de
+      cero cada vez. Si tenés equipo, el desafío cambia: que lo que arma uno lo
+      pueda usar todos, con los mismos datos y sin depender de que esa persona
+      esté. Ahí es donde una herramienta casera deja de alcanzar.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="usar-vs-tener">
+    <h2 id="usar-vs-tener" class="eje-page__h2">
+      ¿Cuál es la diferencia entre usar IA y tener IA trabajando en mi negocio?
+    </h2>
+    <p class="eje-page__p">
+      Usarla es abrir una herramienta y pedirle algo cuando te acordás. Tenerla
+      trabajando es que esté conectada a tus datos y a tus rutinas, que actúe
+      cuando corresponde y que alguien se encargue de que siga andando. Lo
+      primero lo podés hacer hoy. Lo segundo requiere una capa técnica que la
+      mayoría de las pymes no tiene: integraciones entre herramientas, permisos
+      sobre quién ve qué, seguridad de los datos de tus clientes y mantenimiento
+      cuando algo cambia o se rompe.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="yo-o-ayuda">
+    <h2 id="yo-o-ayuda" class="eje-page__h2">
+      ¿Cuándo me conviene hacerlo yo y cuándo pedir ayuda?
+    </h2>
+    <p class="eje-page__p">
+      Hacelo vos si es para uso tuyo, no toca datos sensibles y si se rompe no
+      pasa nada. Pedí ayuda si lo va a usar tu equipo, si toca datos de clientes
+      o plata, o si el negocio empieza a depender de eso todos los días. Más
+      detalle en la{" "}
+      <a class="landing-link" href="/crear-app-con-ia"
+        >guía para crear una app con IA</a
+      >.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="como-trabajamos-neutro">
+    <h2 id="como-trabajamos-neutro" class="eje-page__h2">
+      ¿Cómo trabajamos en Neutro?
+    </h2>
+    <p class="eje-page__p">
+      Neutro no solo te dice qué hacer: lo construimos y lo mantenemos.
+      Arrancamos con una sesión gratis de 30 minutos donde vemos qué tareas te
+      comen el tiempo y cuál conviene resolver primero. De ahí, según lo que
+      necesites, seguís con{" "}
+      <a class="landing-link" href="/consultor-ia">consultoría de IA</a>{" "}
+      o con un desarrollo a medida. Ya trabajamos con negocios de distintos
+      rubros: podés ver{" "}
+      <a class="landing-link" href="/trabajo">lo que hicimos</a>.
+    </p>
+    <ul class="eje-page__list">
+      {ejeIaWorkCases.map((project) => (
+        <li>
+          <a class="landing-link" href={project.href}>{project.title}</a>:{" "}
+          {project.description}
+        </li>
+      ))}
+    </ul>
+    <p class="eje-page__p">
+      También podés conocer{" "}
+      <a class="landing-link" href="/nosotros">quiénes somos</a>.
+    </p>
+  </section>
+</EjeIaPageShell>

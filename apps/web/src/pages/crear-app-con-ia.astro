@@ -1,0 +1,189 @@
+---
+import EjeIaPageShell from "@/components/sections/EjeIaPageShell.astro";
+import {
+  buildEjeIaJsonLd,
+  crearAppConIaFaqs,
+  ejeIaMeta,
+} from "@/data/eje-ia";
+
+const meta = ejeIaMeta.crearAppConIa;
+const jsonLd = buildEjeIaJsonLd({
+  canonical: meta.canonical,
+  title: meta.title,
+  description: meta.description,
+  heading: meta.heading,
+  breadcrumbName: "Crear una app con IA",
+  faqs: crearAppConIaFaqs,
+  includeArticle: true,
+  about: "Crear una app con IA sin programar",
+});
+---
+
+<EjeIaPageShell
+  title={meta.title}
+  description={meta.description}
+  heading={meta.heading}
+  lead="Se puede armar una app con IA sin saber programar, y para ciertas cosas alcanza. Esta guía te muestra cómo hacerlo, qué se rompe cuando el negocio empieza a depender de eso y cuándo conviene pedir ayuda."
+  breadcrumbName="Crear una app con IA"
+  jsonLd={jsonLd}
+  faqs={crearAppConIaFaqs}
+  ctaTitle="¿Ya armaste algo y ahora depende de eso tu negocio?"
+  ctaText="Traelo a una sesión gratis de 30 minutos. Lo miramos con vos y te decimos qué conviene hacer: dejarlo como está, mejorarlo o construirlo bien."
+  origen={meta.origen}
+>
+  <p class="eje-page__quick">
+    Sí, podés crear una app con IA sin programar: describís lo que necesitás y
+    una herramienta de IA arma la primera versión. Sirve para probar una idea o
+    resolver algo tuyo. Para algo que use tu equipo, guarde datos de clientes o
+    te dé plata, suele hacer falta alguien que lo mantenga, porque lo casero se
+    rompe, nadie lo actualiza y los datos quedan desprotegidos.
+  </p>
+
+  <section class="eje-page__section" aria-labelledby="se-puede">
+    <h2 id="se-puede" class="eje-page__h2">
+      ¿Se puede crear una app con IA sin saber programar?
+    </h2>
+    <p class="eje-page__p">
+      Sí. Hoy hay herramientas donde escribís en castellano qué querés ("una
+      pantalla para cargar pedidos y ver cuáles faltan entregar") y te arman una
+      primera versión que podés ver y probar. Para una idea, una planilla
+      mejorada o una herramienta que usás vos solo, es una opción real.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="paso-a-paso">
+    <h2 id="paso-a-paso" class="eje-page__h2">
+      Paso a paso: cómo hacer tu primera app con IA
+    </h2>
+    <ol class="eje-page__steps">
+      <li>
+        <strong>Elegí una sola tarea.</strong> Una que te moleste y se repita.
+        Una app que hace una cosa, no diez.
+      </li>
+      <li>
+        <strong>Describí el flujo con palabras simples.</strong> Qué entra (qué
+        cargás), qué pasa en el medio y qué querés ver al final. Cuanto más
+        concreto, mejor.
+      </li>
+      <li>
+        <strong>Usá datos de prueba.</strong> Inventados. No cargues datos
+        reales de clientes mientras estás probando.
+      </li>
+      <li>
+        <strong>Probala como la usaría un cliente o un empleado.</strong> Cargá
+        cosas mal a propósito. Mirá qué se rompe.
+      </li>
+      <li>
+        <strong>Usala vos, un tiempo corto, antes de pasársela a nadie.</strong>
+        {" "}Si te ahorra tiempo sin darte dolores de cabeza, tenés algo útil.
+      </li>
+    </ol>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="que-se-rompe">
+    <h2 id="que-se-rompe" class="eje-page__h2">
+      ¿Qué se rompe cuando el negocio empieza a depender de esa app?
+    </h2>
+    <p class="eje-page__p">
+      Lo casero funciona hasta que deja de funcionar, y casi nunca avisa. Los
+      problemas que más se repiten:
+    </p>
+    <ul class="eje-page__list">
+      <li>
+        <strong>Se rompe y nadie sabe arreglarla.</strong> Cambia una
+        herramienta, se corta una conexión o vence un acceso y la app deja de
+        andar. Quien la armó no siempre está o no se acuerda cómo.
+      </li>
+      <li>
+        <strong>Nadie la mantiene.</strong> No se actualiza, y cada persona
+        termina con su propia versión, con números que no coinciden.
+      </li>
+      <li>
+        <strong>Los permisos no están pensados.</strong> Cualquiera ve todo, o
+        nadie puede ver lo que necesita.
+      </li>
+      <li>
+        <strong>Los datos de tus clientes quedan expuestos.</strong> Dónde se
+        guardan, quién accede y qué pasa si alguien se va del equipo.
+      </li>
+      <li>
+        <strong>No se conecta con el resto.</strong> Tus herramientas siguen
+        sin hablarse y terminás copiando datos a mano de nuevo.
+      </li>
+      <li>
+        <strong>No hay copia de respaldo.</strong> Si falla, no hay vuelta
+        atrás.
+      </li>
+    </ul>
+    <p class="eje-page__p">
+      Nada de esto es un defecto de la herramienta: es la capa técnica que una
+      pyme normalmente no tiene.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="cuando-alcanza">
+    <h2 id="cuando-alcanza" class="eje-page__h2">
+      ¿Cuándo alcanza con hacerlo vos?
+    </h2>
+    <p class="eje-page__p">Alcanza cuando se cumplen estas cuatro:</p>
+    <ul class="eje-page__list">
+      <li>Lo vas a usar solo vos o muy poca gente.</li>
+      <li>No toca datos de clientes ni plata.</li>
+      <li>Si un día deja de andar, no pasa nada grave.</li>
+      <li>No tiene que hablar con otras herramientas.</li>
+    </ul>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="cuando-conviene">
+    <h2 id="cuando-conviene" class="eje-page__h2">
+      ¿Cuándo conviene que lo construya alguien y lo mantenga?
+    </h2>
+    <p class="eje-page__p">Cuando pasa cualquiera de estas:</p>
+    <ul class="eje-page__list">
+      <li>Lo tiene que usar tu equipo todos los días.</li>
+      <li>Maneja datos de clientes, cobros o pedidos.</li>
+      <li>Si falla, perdés ventas o te enterás tarde.</li>
+      <li>Tiene que conectarse con otras herramientas que ya usás.</li>
+      <li>
+        Querés dejar de depender de que una sola persona sepa cómo funciona.
+      </li>
+    </ul>
+    <p class="eje-page__p">
+      En ese punto lo que hace falta no es una app más: es construirla con
+      permisos, seguridad y conexiones bien hechas, y que alguien la cuide. Es
+      lo que hacemos en Neutro:{" "}
+      <a class="landing-link" href="/consultor-ia"
+        >consultoría y desarrollo a medida</a
+      >{" "}para dueños de negocio no técnicos. También podés arrancar por la guía
+      de{" "}
+      <a class="landing-link" href="/ia-para-pymes">IA para pymes</a>
+      {" "}o mirar{" "}
+      <a class="landing-link" href="/trabajo">lo que ya construimos</a>.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="reemplaza-sistema">
+    <h2 id="reemplaza-sistema" class="eje-page__h2">
+      ¿Una app con IA reemplaza un sistema a medida?
+    </h2>
+    <p class="eje-page__p">
+      Depende de para qué. Una app casera es un buen prototipo: te sirve para
+      aclarar qué necesitás y mostrárselo a alguien. Un sistema a medida es lo
+      que dejás cuando ya sabés qué necesitás y el negocio depende de eso.
+      Muchas veces lo primero es el mejor paso previo a lo segundo: llegás a la
+      sesión con tu prototipo y se ahorra tiempo.
+    </p>
+  </section>
+
+  <section class="eje-page__section" aria-labelledby="es-gratis">
+    <h2 id="es-gratis" class="eje-page__h2">
+      ¿Es gratis crear una app con IA?
+    </h2>
+    <p class="eje-page__p">
+      Hay herramientas con plan gratis que alcanzan para probar. Cuando pasás de
+      probar a usar con el equipo, aparecen costos que no se ven al principio:
+      planes pagos, almacenamiento de datos y, sobre todo, el tiempo de quien
+      la arregla cuando falla.
+    </p>
+  </section>
+</EjeIaPageShell>
