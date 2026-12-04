@@ -402,11 +402,17 @@ import { serviceCategories, serviceCopy } from "@/data/services";
 
   .accordion-item__link {
     font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.01em;
+    font-size: 12px;
+    letter-spacing: 0.13px;
     color: var(--neutro-text);
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+
+  @media (min-width: 1024px) {
+    .accordion-item__link {
+      font-size: 13px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
