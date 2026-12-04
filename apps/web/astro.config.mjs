@@ -11,9 +11,6 @@ const slashlessPaths = [
   "/terminos",
   "/alerta-estafa",
   "/trabajo",
-  "/ia-para-pymes",
-  "/consultor-ia",
-  "/crear-app-con-ia",
 ];
 
 const trabajoCasePaths = [
