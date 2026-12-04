@@ -163,6 +163,20 @@ export default {
       );
     }
 
+    if (url.pathname === "/sitemap.xml") {
+      const target = new URL("/sitemap-index.xml", url.origin);
+      target.search = url.search;
+      return respond(
+        new Response(null, {
+          status: 301,
+          headers: {
+            Location: target.href,
+          },
+        }),
+        url.hostname,
+      );
+    }
+
     const prospect = resolveProspectRedirect(url.pathname);
     if (prospect) {
       if (prospect.kind === "redirect") {

@@ -201,6 +201,21 @@ describe("static brand assets", () => {
   }
 });
 
+describe("sitemap.xml redirect", () => {
+  it("redirects /sitemap.xml to /sitemap-index.xml with 301", async () => {
+    const { calls, env } = assetEnv("unused");
+    const response = await fetchWorker(`${PRODUCTION}/sitemap.xml`, env);
+
+    assert.equal(response.status, 301);
+    assert.equal(
+      response.headers.get("Location"),
+      `${PRODUCTION}/sitemap-index.xml`,
+    );
+    assert.equal(await response.text(), "");
+    assert.deepEqual(calls, []);
+  });
+});
+
 describe("trailing slash", () => {
   it("redirects /nosotros/ to /nosotros with 301 and an empty body", async () => {
     const { calls, env } = assetEnv("<html>nosotros</html>");

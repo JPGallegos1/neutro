@@ -21,8 +21,8 @@ function page(
 export const pageMeta = {
   home: page(
     "/",
-    "Neutro Solutions | Webs, sistemas y automatización con IA",
-    "Webs, tiendas online, sistemas y automatización con IA para tu negocio. Ordenamos lo que hoy hacés a mano para que vendas más y trabajes menos. Escribinos.",
+    "Neutro Solutions: IA que trabaja para tu negocio",
+    "Consultoría y desarrollo de IA para dueños de negocio, desde Rosario. Construimos lo que trabaja por vos y lo mantenemos. Primera sesión gratis de 30 min.",
     "Empezá a crear el sistema que te diferencia",
   ),
   nosotros: page(
@@ -75,13 +75,22 @@ const organization = {
   "@type": "Organization",
   "@id": `${origin}/#organization`,
   name: "Neutro Solutions",
+  alternateName: "Neutro",
   url: `${origin}/`,
   email: "hola@neutro.solutions",
   logo: {
     "@type": "ImageObject",
     url: `${origin}${organizationLogoPath}`,
   },
-  sameAs: ["https://www.instagram.com/neutro.solutions"],
+  areaServed: {
+    "@type": "Country",
+    name: "Argentina",
+  },
+  sameAs: [
+    "https://www.instagram.com/neutro.solutions",
+    "https://www.linkedin.com/in/jp-gallegos",
+    "https://x.com/JP__Gallegos",
+  ],
 };
 
 const website = {
