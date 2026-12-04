@@ -1,5 +1,6 @@
 ---
 import WorkCard from "@/components/sections/WorkCard.astro";
+import { ejeIaNavLinks } from "@/data/eje-ia";
 import { pageMeta } from "@/data/page-meta";
 import { LANDING_WORK_LIMIT, workProjects } from "@/data/work";
 
@@ -13,6 +14,19 @@ const showLoadMore = workProjects.length > LANDING_WORK_LIMIT;
         {pageMeta.trabajo.heading}
       </h1>
       <p class="work-index__lead">Explorá nuestro trabajo seleccionado.</p>
+      <p class="work-index__related">
+        También podés leer{" "}
+        <a class="landing-link" href={ejeIaNavLinks[0].href}
+          >{ejeIaNavLinks[0].label}</a
+        >,{" "}
+        <a class="landing-link" href={ejeIaNavLinks[1].href}
+          >{ejeIaNavLinks[1].label}</a
+        >{" "}
+        y{" "}
+        <a class="landing-link" href={ejeIaNavLinks[2].href}
+          >{ejeIaNavLinks[2].label}</a
+        >.
+      </p>
     </div>
     <ul
       class="work-index__grid"
@@ -148,7 +162,8 @@ const showLoadMore = workProjects.length > LANDING_WORK_LIMIT;
     }
   }
 
-  .work-index__lead {
+  .work-index__lead,
+  .work-index__related {
     margin: 0;
     max-width: 42rem;
     font-size: 16px;
@@ -156,8 +171,13 @@ const showLoadMore = workProjects.length > LANDING_WORK_LIMIT;
     color: var(--neutro-text-muted);
   }
 
+  .work-index__related {
+    margin-top: 12px;
+  }
+
   @media (min-width: 1024px) {
-    .work-index__lead {
+    .work-index__lead,
+    .work-index__related {
       font-size: 17px;
     }
   }

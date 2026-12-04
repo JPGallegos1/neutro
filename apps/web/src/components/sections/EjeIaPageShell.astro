@@ -1,0 +1,439 @@
+---
+import Footer from "@/components/sections/Footer.astro";
+import Header from "@/components/sections/Header.astro";
+import type { EjeIaFaq } from "@/data/eje-ia";
+import Base from "@/layouts/base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  breadcrumbName: string;
+  jsonLd: Record<string, unknown>;
+  faqs: readonly EjeIaFaq[];
+  ctaTitle: string;
+  ctaText: string;
+  origen: string;
+  ctaSubtext?: string;
+}
+
+const {
+  title,
+  description,
+  heading,
+  lead,
+  breadcrumbName,
+  jsonLd,
+  faqs,
+  ctaTitle,
+  ctaText,
+  origen,
+  ctaSubtext,
+} = Astro.props;
+const ctaHref = `/contacto?origen=${encodeURIComponent(origen)}`;
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main id="contenido" class="eje-page">
+    <div class="landing-shell landing-gutter eje-page__inner">
+      <nav class="eje-page__breadcrumb" aria-label="Miga de pan">
+        <ol class="eje-page__breadcrumb-list">
+          <li>
+            <a class="landing-link" href="/">Inicio</a>
+          </li>
+          <li aria-current="page">{breadcrumbName}</li>
+        </ol>
+      </nav>
+
+      <header class="eje-page__header">
+        <h1 class="eje-page__title">{heading}</h1>
+        <p class="eje-page__lead">{lead}</p>
+      </header>
+
+      <div class="eje-page__body">
+        <slot />
+
+        <section class="eje-faq" aria-labelledby="preguntas-frecuentes">
+          <h2 id="preguntas-frecuentes" class="eje-page__h2">
+            Preguntas frecuentes
+          </h2>
+          <div class="eje-faq__list">
+            {faqs.map((faq, index) => (
+              <details class="eje-faq__item" open={index === 0}>
+                <summary class="eje-faq__question">{faq.question}</summary>
+                <p class="eje-faq__answer">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section class="eje-cta" aria-labelledby={`cta-${origen}`}>
+          <div class="eje-cta__inner">
+            <h2 id={`cta-${origen}`} class="eje-cta__title">{ctaTitle}</h2>
+            <p class="eje-cta__text">{ctaText}</p>
+            <a
+              class="eje-cta__button"
+              href={ctaHref}
+              data-cta-sesion-30
+              data-origen={origen}
+            >
+              Reservar la sesión de 30 min
+            </a>
+            {ctaSubtext ? <p class="eje-cta__subtext">{ctaSubtext}</p> : null}
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+
+<script>
+  import { captureAnalyticsEvent } from "@/lib/analytics";
+
+  function initCtaSesion30(root: ParentNode = document) {
+    root
+      .querySelectorAll<HTMLAnchorElement>("[data-cta-sesion-30]")
+      .forEach((anchor) => {
+        if (anchor.dataset.ctaReady === "true") return;
+        anchor.dataset.ctaReady = "true";
+        anchor.addEventListener("click", () => {
+          const origenValue = anchor.dataset.origen ?? "";
+          void captureAnalyticsEvent("cta_sesion_30", { origen: origenValue });
+        });
+      });
+  }
+
+  initCtaSesion30();
+  document.addEventListener("astro:page-load", () => initCtaSesion30());
+</script>
+
+<style is:global>
+  .eje-page {
+    background: var(--neutro-bg);
+    color: var(--neutro-text);
+  }
+
+  .eje-page__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-block: 40px 72px;
+    max-width: 48rem;
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__inner {
+      gap: 40px;
+      padding-block: 64px 120px;
+    }
+  }
+
+  .eje-page__breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    color: var(--neutro-text-muted);
+  }
+
+  .eje-page__breadcrumb-list li:not(:last-child)::after {
+    content: "›";
+    margin-left: 8px;
+    color: var(--neutro-text-muted);
+  }
+
+  .eje-page__header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .eje-page__title {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__title {
+      font-size: 52px;
+    }
+  }
+
+  .eje-page__lead {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--neutro-text-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__lead {
+      font-size: 20px;
+    }
+  }
+
+  .eje-page__body {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__body {
+      gap: 48px;
+    }
+  }
+
+  .eje-page__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .eje-page__h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--neutro-text);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__h2 {
+      font-size: 26px;
+    }
+  }
+
+  .eje-page__p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--neutro-text-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__p {
+      font-size: 17px;
+    }
+  }
+
+  .eje-page__quick {
+    margin: 0;
+    padding: 16px 18px;
+    border-left: 3px solid var(--neutro-accent-blue);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--neutro-text);
+    background: color-mix(in srgb, var(--neutro-accent-blue) 8%, transparent);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__quick {
+      font-size: 17px;
+      padding: 20px 22px;
+    }
+  }
+
+  .eje-page__list,
+  .eje-page__steps {
+    margin: 0;
+    padding: 0 0 0 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--neutro-text-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__list,
+    .eje-page__steps {
+      font-size: 17px;
+    }
+  }
+
+  .eje-page__table-wrap {
+    overflow-x: auto;
+  }
+
+  .eje-page__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 1024px) {
+    .eje-page__table {
+      font-size: 16px;
+    }
+  }
+
+  .eje-page__table th,
+  .eje-page__table td {
+    border-bottom: 1px solid var(--neutro-border);
+    padding: 12px 14px 12px 0;
+    text-align: left;
+    vertical-align: top;
+    color: var(--neutro-text-muted);
+  }
+
+  .eje-page__table th {
+    font-weight: 600;
+    color: var(--neutro-text);
+  }
+
+  .eje-page a.landing-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .eje-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .eje-faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .eje-faq__item {
+    border-bottom: 1px solid var(--neutro-border);
+    padding-bottom: 12px;
+  }
+
+  .eje-faq__question {
+    cursor: pointer;
+    list-style: none;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--neutro-text);
+  }
+
+  .eje-faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .eje-faq__answer {
+    margin: 10px 0 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--neutro-text-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-faq__question {
+      font-size: 18px;
+    }
+
+    .eje-faq__answer {
+      font-size: 17px;
+    }
+  }
+
+  .eje-cta {
+    margin-top: 8px;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--neutro-border);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-cta {
+      padding-top: 40px;
+    }
+  }
+
+  .eje-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 40rem;
+  }
+
+  .eje-cta__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--neutro-text);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-cta__title {
+      font-size: 28px;
+    }
+  }
+
+  .eje-cta__text,
+  .eje-cta__subtext {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--neutro-text-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .eje-cta__text,
+    .eje-cta__subtext {
+      font-size: 17px;
+    }
+  }
+
+  .eje-cta__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 12px 20px;
+    border-radius: 4px;
+    background: var(--neutro-accent-blue);
+    color: var(--neutro-on-blue, #fff);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      transform 160ms var(--ease-out),
+      opacity 160ms var(--ease-out);
+  }
+
+  .eje-cta__button:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eje-cta__button {
+      transition: none;
+    }
+
+    .eje-cta__button:active {
+      transform: none;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .eje-cta__button:hover {
+      opacity: 0.92;
+    }
+  }
+</style>

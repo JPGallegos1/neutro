@@ -23,3 +23,15 @@ export async function initAnalytics(): Promise<void> {
     disable_surveys: true,
   });
 }
+
+export async function captureAnalyticsEvent(
+  event: string,
+  properties?: Record<string, string>,
+): Promise<void> {
+  if (!isAnalyticsEnabled()) {
+    return;
+  }
+
+  const { default: posthog } = await import("posthog-js");
+  posthog.capture(event, properties);
+}

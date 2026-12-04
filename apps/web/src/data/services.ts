@@ -3,11 +3,17 @@ export type ServiceItem = {
   benefit: string;
 };
 
+export type ServiceLink = {
+  label: string;
+  href: string;
+};
+
 type ServiceCategoryBase = {
   id: string;
   title: string;
   summary: string;
   defaultOpen?: boolean;
+  links?: readonly ServiceLink[];
 };
 
 export type ListedServiceCategory = ServiceCategoryBase & {
@@ -75,6 +81,10 @@ export function validateServiceCategories(
     } else {
       throw new Error(`Falta contenido de servicio en ${where}.body`);
     }
+    category.links?.forEach((link, index) => {
+      serviceCopy(link?.label, `${where}.links[${index}].label`);
+      serviceCopy(link?.href, `${where}.links[${index}].href`);
+    });
   }
 }
 
@@ -191,6 +201,11 @@ export const serviceCategories: ServiceCategory[] = [
         label: "INTEGRACIONES",
         benefit: "Conectamos tus herramientas para que los datos pasen solos.",
       },
+    ],
+    links: [
+      { label: "IA para pymes", href: "/ia-para-pymes" },
+      { label: "Consultoría de IA", href: "/consultor-ia" },
+      { label: "Crear una app con IA", href: "/crear-app-con-ia" },
     ],
   },
 ];
